@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/*.test.ts",
     "demo:inspect": "node scripts/inspect.ts",
-    "demo:reset": "node scripts/reset.ts"
+    "demo:reset": "node scripts/reset.ts",
+    "test:coverage": "node --experimental-test-coverage --test-coverage-include=src/**/*.ts --test-coverage-lines=95 --test tests/*.test.ts"
   },
   "dependencies": {
     "express": "^5.3.0",

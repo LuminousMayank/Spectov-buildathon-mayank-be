@@ -6,4 +6,7 @@ RUN npm ci --omit=dev && mkdir /data && chown node:node /data
 COPY src ./src
 COPY fixtures ./fixtures
 COPY scripts/inspect.ts ./scripts/inspect.ts
-USER node
+COPY scripts/container-entrypoint.sh /usr/local/bin/datashadow-entrypoint
+RUN chmod 755 /usr/local/bin/datashadow-entrypoint
+ENTRYPOINT ["/usr/local/bin/datashadow-entrypoint"]
+CMD ["node", "src/service.ts", "warehouse"]

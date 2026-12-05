@@ -2,9 +2,7 @@
 
 Four independent services power account-free grocery checkout. The warehouse reserves the basket, payment authorizes a fictional charge, and the courier accepts a confirmed delivery address. The browser reconstructs the order from their responses. A fourth service aggregates optional model updates for recommendations.
 
-[Companion frontend](https://github.com/LuminousMayank/Spectov-buildathon-mayank-fe)
-
-![DataShadow's mobile order page after fictional delivery completed](docs/images/delivery-confirmation.webp)
+[Open the live DataShadow storefront](https://storefront-production-cdc6517a.up.railway.app/) · [Companion frontend](https://github.com/LuminousMayank/Spectov-buildathon-mayank-fe)
 
 ## Architecture
 
@@ -49,6 +47,12 @@ docker compose up --build -d
 | Payment | `http://127.0.0.1:4193` | Signed intent validation and simulated authorization |
 | Learning | `http://127.0.0.1:4195` | Model download, scoped contributions and aggregation |
 
+## Hosted deployment
+
+Railway runs four role-specific services from this backend. Each service listens on port 8080, mounts its own SQLite volume at `/data`, and exposes a separate HTTPS origin to the browser. Use start commands `node src/service.ts warehouse`, `node src/service.ts courier`, `node src/service.ts payment`, and `node src/service.ts learning`. The container defaults to the warehouse role and corrects mounted database directory ownership before dropping to the Node user.
+
+Use the environment names in [docker-compose.yml](docker-compose.yml) as the role-by-role reference. For hosted environments set `DB_FILE=/data/records.sqlite`, `FRONTEND_ORIGINS` to the exact storefront origin, and warehouse/courier URLs to their deployed origins. Generate independent secrets and share matching keys only with their designated peers. The demo activates fictional fulfilment with `DEMO_MODE=1`. The public checkout uses fabricated addresses and simulated payment.
+
 ## Demo and retention
 
 After the browser authorizes simulated payment and the courier accepts the address, the fulfilment demo advances automatically in about 40 seconds. After delivery the courier clears the destination and driver assignment, the warehouse clears its basket and payment details, and the payment service removes its transaction. Minimal status and retry references expire after ten minutes. Generic disclosure receipts expire after 30 days.
@@ -60,8 +64,11 @@ Payment and delivery use fictional data. The learning service averages bounded u
 ```sh
 npm run build
 npm test
+npm run test:coverage
 npm run demo:inspect
 ```
+
+The coverage command gates at 95% line coverage for TypeScript modules loaded by the tests. It reports branch and function coverage separately. The production process launcher is exercised through container and hosted smoke checks.
 
 For Docker, use `docker compose exec -T courier node scripts/inspect.ts courier`. Replace both instances of `courier` to inspect another service.
 

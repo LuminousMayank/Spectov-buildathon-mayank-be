@@ -4,7 +4,7 @@ Use Chrome desktop with mobile emulation beside DevTools Network. Turn on Preser
 
 | Time | Show |
 |---|---|
-| **0:00–0:55** | Open the account-free shop. Wait for public prefetch, clear Network, and search for a personal-care product. Show no search-related dispatch. Return to the shop, add sea salt ridge chips and whole rolled oats, and use the basket’s ₹220 budget assistant. Review substitutions before applying them. |
+| **0:00–0:55** | Open the account-free shop. Wait for public prefetch, clear Network, and search for a personal-care product. Show no search-related dispatch. Return to the shop, add sea salt ridge chips and wholegrain oats, and use the basket’s budget assistant. Review substitutions before applying them. |
 | **0:55–2:20** | Continue to delivery, use the fictional note and extract it locally. Review the three recipients, confirm stock, authorize simulated payment, and authorize the delivery address. Inspect the POST request bodies in order. |
 | **2:20–3:10** | Leave Orders open after confirming the delivery address. The simulation marks the parcel packed at about 10 seconds, collected at 20, out for delivery at 28, and delivered at 40. Compare the service views against the combined browser receipt before delivery. After delivery, show the warehouse basket and courier destination cleared and the simulated payment record removed. |
 | **3:10–3:55** | Switch DevTools offline and reload. Run local search, warehouse coverage, or basket optimization with the saved catalogue. Attempt to begin a remote checkout and show it waits. Reconnect explicitly before confirming a new checkout. |
