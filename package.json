@@ -1,0 +1,26 @@
+{
+  "name": "datashadow-backend",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.ts",
+    "dev": "node scripts/dev.ts",
+    "build": "npm run typecheck",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.ts",
+    "demo:inspect": "node scripts/inspect.ts",
+    "demo:reset": "node scripts/reset.ts"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.4",
+    "typescript": "^7.0.2"
+  }
+}

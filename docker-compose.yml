@@ -1,0 +1,60 @@
+x-app: &app
+  image: datashadow-quick-commerce:local
+  build: .
+  restart: on-failure
+services:
+  warehouse:
+    <<: *app
+    command: ["node", "src/service.ts", "warehouse"]
+    ports: ["127.0.0.1:4191:4191"]
+    environment:
+      PORT: 4191
+      DB_FILE: /data/records.sqlite
+      COURIER_ORIGIN: http://courier:4192
+      COURIER_PUBLIC_ORIGIN: http://127.0.0.1:4192
+      WAREHOUSE_COURIER_KEY: ${WAREHOUSE_COURIER_KEY:?Run npm run setup}
+      COURIER_WAREHOUSE_KEY: ${COURIER_WAREHOUSE_KEY:?Run npm run setup}
+      PAYMENT_WAREHOUSE_KEY: ${PAYMENT_WAREHOUSE_KEY:?Run npm run setup}
+      INTENT_KEY: ${INTENT_KEY:?Run npm run setup}
+      TRACKING_KEY: ${TRACKING_KEY:?Run npm run setup}
+      DEMO_MODE: ${DEMO_MODE:-0}
+      DEMO_ROLE_KEY: ${DEMO_ROLE_KEY:-}
+    volumes: [warehouse-db:/data]
+  courier:
+    <<: *app
+    command: ["node", "src/service.ts", "courier"]
+    ports: ["127.0.0.1:4192:4192"]
+    environment:
+      PORT: 4192
+      DB_FILE: /data/records.sqlite
+      WAREHOUSE_ORIGIN: http://warehouse:4191
+      WAREHOUSE_COURIER_KEY: ${WAREHOUSE_COURIER_KEY:?Run npm run setup}
+      COURIER_WAREHOUSE_KEY: ${COURIER_WAREHOUSE_KEY:?Run npm run setup}
+      DEMO_MODE: ${DEMO_MODE:-0}
+      DEMO_ROLE_KEY: ${DEMO_ROLE_KEY:-}
+    volumes: [courier-db:/data]
+  payment:
+    <<: *app
+    command: ["node", "src/service.ts", "payment"]
+    ports: ["127.0.0.1:4193:4193"]
+    environment:
+      PORT: 4193
+      DB_FILE: /data/records.sqlite
+      WAREHOUSE_ORIGIN: http://warehouse:4191
+      PAYMENT_WAREHOUSE_KEY: ${PAYMENT_WAREHOUSE_KEY:?Run npm run setup}
+      INTENT_KEY: ${INTENT_KEY:?Run npm run setup}
+    volumes: [payment-db:/data]
+  learning:
+    <<: *app
+    command: ["node", "src/service.ts", "learning"]
+    ports: ["127.0.0.1:4195:4195"]
+    environment:
+      PORT: 4195
+      DB_FILE: /data/records.sqlite
+      LEARNING_KEY: ${LEARNING_KEY:?Run npm run setup}
+    volumes: [learning-db:/data]
+volumes:
+  warehouse-db:
+  courier-db:
+  payment-db:
+  learning-db:
